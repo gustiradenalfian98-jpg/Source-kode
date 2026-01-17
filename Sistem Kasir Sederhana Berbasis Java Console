@@ -1,0 +1,40 @@
+import java.util.Scanner;
+public class Main {
+    //ini method untuk menghitung total harganya
+    static double hitungTotal(double harga, int jumlah) {
+        return harga * jumlah;
+    }
+    //ini method untuk menampilkan struk pembayarannya
+    static void tampilkanStruk(String namaBarang, double harga, int jumlah, double total) {
+        System.out.println(" ==============================");
+                System.out.println(" STRUK PEMBAYARAN ");
+        System.out.println("==============================");
+        System.out.println("Nama Barang : " + namaBarang);
+        System.out.println("Harga Satuan: Rp " + harga);
+        System.out.println("Jumlah Beli : " + jumlah);
+        System.out.println("------------------------------");
+        System.out.println("Total Bayar : Rp " + total);
+        System.out.println("==============================");
+    }
+
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+        String namaBarang;
+        int jumlah;
+        double harga, total;
+        // Input data dari pengguna
+        System.out.print("Masukkan nama barang : ");
+        namaBarang = input.nextLine();
+        System.out.print("Masukkan harga satuan : ");
+        harga = input.nextDouble();
+        System.out.print("Masukkan jumlah barang : ");
+        jumlah = input.nextInt();
+
+        // Proses perhitungan
+        total = hitungTotal(harga, jumlah);
+        // Output struk pembayaran
+        tampilkanStruk(namaBarang, harga, jumlah, total);
+
+        input.close();
+    }
+}
